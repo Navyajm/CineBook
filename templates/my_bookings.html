@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>CineBook - My Bookings</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="home-navbar">
+
+    <div class="home-logo">
+        CINE<span>BOOK</span>
+    </div>
+
+    <nav>
+        <a href="{{ url_for('login') }}">Home</a>
+        <a href="{{ url_for('login') }}#movies">Movies</a>
+        <a href="{{ url_for('login') }}#about">About Us</a>
+    </nav>
+
+    <a href="{{ url_for('login') }}" class="nav-book-btn">
+        Book Tickets
+    </a>
+
+</header>
+
+
+<!-- PAGE HEADING -->
+
+<section class="my-bookings-page">
+
+    <div class="my-bookings-heading">
+
+        <p class="section-subtitle">
+            YOUR CINEBOOK EXPERIENCE
+        </p>
+
+        <h1>My Bookings</h1>
+
+        <p>
+            View and manage your movie ticket booking history.
+        </p>
+
+    </div>
+
+
+    <!-- EMAIL SEARCH -->
+
+    <div class="booking-search-card">
+
+        <h2>Find Your Bookings</h2>
+
+        <p>
+            Enter the email address used while booking your tickets.
+        </p>
+
+        <form method="POST" action="{{ url_for('my_bookings') }}">
+
+            <input
+                type="email"
+                name="customer_email"
+                placeholder="Enter your email address"
+                value="{{ customer_email }}"
+                required
+            >
+
+            <button type="submit">
+                Search Bookings
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- BOOKING RESULTS -->
+
+    {% if searched %}
+
+        {% if bookings %}
+
+            <div class="booking-results-heading">
+
+                <h2>Your Booking History</h2>
+
+                <span>
+                    {{ bookings|length }} Booking(s) Found
+                </span>
+
+            </div>
+
+
+            <div class="booking-history-list">
+
+                {% for booking in bookings %}
+
+                <div class="booking-history-card">
+
+                    <div class="history-card-header">
+
+                        <div>
+                            <span class="history-label">
+                                BOOKING ID
+                            </span>
+
+                            <h3>#{{ booking.booking_id }}</h3>
+                        </div>
+
+                        <span class="history-status">
+                            {{ booking.payment_status }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="history-movie-details">
+
+                        <h2>{{ booking.movie_name }}</h2>
+
+                        <p>
+                            {{ booking.theatre_name }}
+                        </p>
+
+                        <p>
+                            {{ booking.location }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="history-details-grid">
+
+                        <div>
+                            <span>Date</span>
+
+                            <strong>
+                                {{ booking.show_date.strftime('%d %b %Y') }}
+                            </strong>
+                        </div>
+
+
+                        <div>
+                            <span>Show Time</span>
+
+                            {% set hour24 = (booking.show_time.total_seconds() // 3600) | int %}
+                            {% set minutes = ((booking.show_time.total_seconds() % 3600) // 60) | int %}
+                            {% set hour12 = hour24 % 12 %}
+
+                            {% if hour12 == 0 %}
+                                {% set hour12 = 12 %}
+                            {% endif %}
+
+                            <strong>
+                                {{ "%02d:%02d %s"|format(hour12, minutes, 'AM' if hour24 < 12 else 'PM') }}
+                            </strong>
+                        </div>
+
+
+                        <div>
+                            <span>Selected Seats</span>
+
+                            <strong>
+                                {{ booking.selected_seats or 'Not available' }}
+                            </strong>
+                        </div>
+
+
+                        <div>
+                            <span>Number of Tickets</span>
+
+                            <strong>
+                                {{ booking.seats }}
+                            </strong>
+                        </div>
+
+
+                        <div>
+                            <span>Payment Method</span>
+
+                            <strong>
+                                {{ booking.payment_method }}
+                            </strong>
+                        </div>
+
+
+                        <div>
+                            <span>Total Amount</span>
+
+                            <strong class="history-price">
+                                ₹{{ "%.2f"|format(booking.total_amount) }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="no-bookings-message">
+
+                <h2>No Bookings Found</h2>
+
+                <p>
+                    We couldn't find any bookings associated
+                    with this email address.
+                </p>
+
+                <a href="{{ url_for('login') }}">
+                    Explore Movies
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="home-footer">
+
+    <h2>CINE<span>BOOK</span></h2>
+
+    <p>Your movie. Your moment. Your seat.</p>
+
+    <p class="footer-copy">
+        © 2026 CineBook. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineBook - Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="admin-dashboard">
+
+    <!-- HEADER -->
+
+    <header class="admin-header">
+
+        <h1>CINE<span>BOOK</span></h1>
+
+        <div class="admin-header-right">
+            <span>Welcome, {{ session['admin_username'] }}</span>
+            <a href="{{ url_for('admin_logout') }}">Logout</a>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="admin-main">
+
+        <div class="admin-heading">
+            <div>
+                <h2>Admin Dashboard</h2>
+                <p>Manage your CineBook movie ticket booking platform.</p>
+            </div>
+        </div>
+
+
+        <!-- DASHBOARD STATISTICS -->
+
+        <section class="admin-stats">
+
+            <div class="admin-stat-card">
+                <h3>Total Movies</h3>
+                <p>{{ total_movies }}</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <h3>Total Theatres</h3>
+                <p>{{ total_theatres }}</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <h3>Total Shows</h3>
+                <p>{{ total_shows }}</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <h3>Total Bookings</h3>
+                <p>{{ total_bookings }}</p>
+            </div>
+
+        </section>
+
+
+        <!-- MANAGEMENT SECTIONS -->
+
+        <section class="admin-management">
+
+            <h2>Management Sections</h2>
+
+            <div class="admin-management-grid">
+
+                <a href="{{ url_for('admin_movies') }}"
+                   class="admin-management-card admin-management-link">
+
+                    <h3>Movie Management</h3>
+
+                    <p>
+                        Add, update and manage movies available on CineBook.
+                    </p>
+
+                    <span>View Movies →</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

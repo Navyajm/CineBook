@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CineBook - Admin Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div class="admin-login-container">
+
+    <div class="admin-login-card">
+
+        <h1>CINE<span>BOOK</span></h1>
+
+        <p class="admin-label">ADMINISTRATOR PORTAL</p>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="admin-description">
+            Sign in to manage your CineBook platform.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="admin-error">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter admin username"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit">Login to Dashboard</button>
+
+        </form>
+
+        <a href="{{ url_for('login') }}" class="admin-back-link">
+            ← Back to CineBook
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

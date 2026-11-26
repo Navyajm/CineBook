@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CineBook - Movie Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="booking-container">
+
+        <h1>Book Your Tickets</h1>
+
+        <div class="booking-card">
+
+            <!-- Movie Poster -->
+            <div class="booking-poster">
+                {% if movie.image %}
+                    <img src="{{ url_for('static', filename=movie.image) }}"
+                         alt="{{ movie.name }}">
+                {% else %}
+                    <div class="movie-poster-placeholder">CineBook</div>
+                {% endif %}
+            </div>
+
+            <!-- Booking Details -->
+            <div class="booking-details">
+
+                <h2>{{ movie.name }}</h2>
+                <p>{{ movie.genre }}</p>
+
+                <form action="{{ url_for('theatres') }}" method="GET">
+
+                    <input type="hidden"
+                           name="movie_id"
+                           value="{{ movie.movie_id }}">
+
+                    <h3>Select Date</h3>
+
+                    <input type="date"
+                           name="show_date"
+                           id="booking-date"
+                           required>
+
+                    <br><br>
+
+                    <button type="submit">Continue</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const dateInput = document.getElementById('booking-date');
+
+        // Set today's date as the minimum date
+        const today = new Date();
+
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+
+        dateInput.min = `${year}-${month}-${day}`;
+
+        // Allow booking for the next 4 days
+        const maxDate = new Date();
+        maxDate.setDate(maxDate.getDate() + 4);
+
+        const maxYear = maxDate.getFullYear();
+        const maxMonth = String(maxDate.getMonth() + 1).padStart(2, '0');
+        const maxDay = String(maxDate.getDate()).padStart(2, '0');
+
+        dateInput.max = `${maxYear}-${maxMonth}-${maxDay}`;
+
+    </script>
+
+</body>
+</html>

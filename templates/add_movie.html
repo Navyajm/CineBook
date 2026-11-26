@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineBook - Add Movie</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="admin-dashboard">
+
+    <!-- HEADER -->
+    <header class="admin-header">
+
+        <h1>CINE<span>BOOK</span></h1>
+
+        <div class="admin-header-right">
+            <span>Welcome, {{ session['admin_username'] }}</span>
+            <a href="{{ url_for('admin_logout') }}">Logout</a>
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main add-movie-main">
+
+        <div class="admin-heading">
+            <h2>Add New Movie</h2>
+            <p>Add a new release to the CineBook movie collection.</p>
+        </div>
+
+        <div class="add-movie-card">
+
+            <form method="POST"
+                  action="{{ url_for('add_movie') }}"
+                  enctype="multipart/form-data"
+                  class="add-movie-form">
+
+                <div class="form-group">
+                    <label for="movie_name">Movie Name</label>
+                    <input type="text"
+                           id="movie_name"
+                           name="movie_name"
+                           placeholder="Enter movie name"
+                           required>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="genre">Genre</label>
+                        <input type="text"
+                               id="genre"
+                               name="genre"
+                               placeholder="e.g. Action, Drama"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="language">Language</label>
+                        <input type="text"
+                               id="language"
+                               name="language"
+                               placeholder="e.g. Malayalam"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="duration">Duration (minutes)</label>
+                        <input type="number"
+                               id="duration"
+                               name="duration"
+                               min="1"
+                               placeholder="e.g. 145"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="release_date">Release Date</label>
+                        <input type="date"
+                               id="release_date"
+                               name="release_date"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="poster">Movie Poster</label>
+                    <input type="file"
+                           id="poster"
+                           name="poster"
+                           accept=".jpg,.jpeg,.png,.webp"
+                           required>
+                    <small>Accepted formats: JPG, JPEG, PNG and WEBP</small>
+                </div>
+
+                <button type="submit" class="save-movie-button">
+                    + Save Movie
+                </button>
+
+            </form>
+
+        </div>
+
+        <a href="{{ url_for('admin_movies') }}" class="admin-back-button">
+            ← Back to Movie Management
+        </a>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CineBook - Booking Summary</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="summary-container">
+
+        <h1>Booking Summary</h1>
+
+        <div class="summary-card">
+
+            <!-- MOVIE DETAILS -->
+
+            <div class="checkout-section">
+
+                <h2>🎬 Your Movie Details</h2>
+
+                <div class="movie-summary-details">
+
+                    <h3>{{ show.movie_name }}</h3>
+
+                    <p>
+                        <strong>Theatre:</strong>
+                        {{ theatre.theatre_name }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ theatre.location }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- SHOW DETAILS -->
+
+            <div class="checkout-section">
+
+                <h2>📅 Show Details</h2>
+
+                <div class="show-details-grid">
+
+                    <div class="show-detail-box">
+                        <small>DATE</small>
+                        <strong>{{ show.show_date.strftime('%d %b %Y') }}</strong>
+                    </div>
+
+                    <div class="show-detail-box">
+                        <small>SHOW TIME</small>
+
+                        {% set hour24 = (show.show_time.total_seconds() // 3600) | int %}
+                        {% set minutes = ((show.show_time.total_seconds() % 3600) // 60) | int %}
+                        {% set hour12 = hour24 % 12 %}
+
+                        {% if hour12 == 0 %}
+                            {% set hour12 = 12 %}
+                        {% endif %}
+
+                        <strong>{{ "%02d:%02d %s"|format(hour12, minutes, 'AM' if hour24 < 12 else 'PM') }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- SEAT DETAILS -->
+
+            <div class="checkout-section">
+
+                <h2>💺 Selected Seats</h2>
+
+                <div class="selected-seat-tags">
+
+                    {% for seat in selected_seats %}
+
+                        <span class="seat-tag">
+                            {{ seat }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+                <p class="seat-count">
+                    Total Seats: {{ selected_seats | length }}
+                </p>
+
+            </div>
+
+            <hr>
+
+            <!-- PRICE DETAILS -->
+
+            <div class="checkout-section">
+
+                <h2>💰 Price Details</h2>
+
+                <div class="price-row">
+                    <span>Ticket Price (per seat)</span>
+                    <span>₹{{ "%.2f"|format(show.ticket_price) }}</span>
+                </div>
+
+                <div class="price-row">
+                    <span>Number of Seats</span>
+                    <span>{{ selected_seats | length }}</span>
+                </div>
+
+                <hr>
+
+                <div class="total-price-row">
+                    <span>Total Amount</span>
+                    <strong>₹{{ "%.2f"|format(total_price) }}</strong>
+                </div>
+
+            </div>
+
+            <!-- PROCEED TO PAYMENT -->
+
+            <form
+                action="{{ url_for('payment', show_id=show.show_id) }}"
+                method="POST">
+
+                <input
+                    type="hidden"
+                    name="selected_seats"
+                    value="{{ selected_seats | join(',') }}"
+                >
+
+                <button type="submit" class="checkout-button">
+                    Proceed to Payment →
+                </button>
+
+            </form>
+
+            <p class="checkout-note">
+                Please review your booking details before proceeding.
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

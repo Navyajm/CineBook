@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook - Movie Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="admin-dashboard">
+
+    <header class="admin-header">
+        <h1>CINE<span>BOOK</span></h1>
+
+        <div class="admin-header-right">
+            <span>Welcome, {{ session['admin_username'] }}</span>
+            <a href="{{ url_for('admin_logout') }}">Logout</a>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="admin-heading">
+            <h2>Movie Management</h2>
+            <p>View and manage movies available on CineBook.</p>
+        </div>
+
+        <div class="admin-movie-actions">
+            <a href="{{ url_for('admin_dashboard') }}" class="admin-back-button">
+                ← Back to Dashboard
+            </a>
+
+            <a href="{{ url_for('add_movie') }}" class="admin-add-button">
+    + Add New Movie
+</a>
+        </div>
+
+        <div class="admin-movie-table-container">
+
+            <table class="admin-movie-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Poster</th>
+                        <th>Movie Name</th>
+                        <th>Genre</th>
+                        <th>Language</th>
+                        <th>Duration</th>
+                        <th>Release Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for movie in movies %}
+
+                    <tr>
+                        <td>{{ movie.movie_id }}</td>
+
+                        <td>
+                            {% if movie.poster_image %}
+    <img
+        src="{{ url_for('static', filename='images/' ~ movie.poster_image) }}"
+        alt="{{ movie.movie_name }}"
+        class="admin-movie-poster">
+
+{% elif poster_images.get(movie.movie_name) %}
+    <img
+        src="{{ url_for('static', filename=poster_images.get(movie.movie_name)) }}"
+        alt="{{ movie.movie_name }}"
+        class="admin-movie-poster">
+
+{% else %}
+    No Poster
+{% endif %}
+                        </td>
+
+                        <td>{{ movie.movie_name }}</td>
+                        <td>{{ movie.genre }}</td>
+                        <td>{{ movie.language }}</td>
+                        <td>{{ movie.duration }} mins</td>
+                        <td>{{ movie.release_date }}</td>
+
+                        <td>
+                            <span class="admin-coming-soon">Edit / Delete next</span>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8">No movies found.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

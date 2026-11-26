@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CineBook - Select Seats</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="seat-page">
+
+        <h1>Select Your Seats</h1>
+
+        <div class="seat-movie-details">
+            <h2>{{ show.movie_name }}</h2>
+            <p>{{ theatre.theatre_name }}</p>
+            <p>{{ theatre.location }}</p>
+            <p>Date: {{ show.show_date }}</p>
+            <p>Time: {{ show.show_time }}</p>
+            <p>Ticket Price: ₹{{ show.ticket_price }}</p>
+        </div>
+
+        <div class="screen-container">
+            <div class="screen">SCREEN</div>
+        </div>
+
+        <h3>Choose Your Seats</h3>
+
+        <div class="seat-layout">
+
+            {% for row in ['A', 'B', 'C', 'D', 'E'] %}
+
+            <div class="seat-row">
+
+                <span>{{ row }}</span>
+
+                {% for i in range(1, 9) %}
+
+                    {% set seat_number = row ~ i %}
+
+                    {% if seat_number in booked_seats %}
+
+                        <button type="button"
+                                class="seat booked"
+                                disabled>
+                            {{ seat_number }}
+                        </button>
+
+                    {% else %}
+
+                        <button type="button" class="seat">
+                            {{ seat_number }}
+                        </button>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="seat-legend">
+            <span>🟩 Available</span>
+            <span>🟥 Selected</span>
+            <span>⬜ Booked</span>
+        </div>
+
+        <div class="booking-summary">
+
+            <h3>Booking Summary</h3>
+
+            <p>Selected Seats: <span id="selected-seats">None</span></p>
+
+            <p>Number of Seats: <span id="seat-count">0</span></p>
+
+            <h3>Total Amount: ₹<span id="total-price">0</span></h3>
+
+        </div>
+
+        <form id="seat-form"
+              method="POST"
+              action="{{ url_for('booking_summary', show_id=show.show_id) }}">
+
+            <input type="hidden"
+                   name="selected_seats"
+                   id="selected-seats-input">
+
+            <button type="submit">Continue</button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        const seats = document.querySelectorAll('.seat:not(.booked)');
+
+        const ticketPrice = Number("{{ show.ticket_price }}");
+
+        function updateBookingSummary() {
+
+            const selectedSeats = document.querySelectorAll('.seat.selected');
+
+            const seatNumbers = Array.from(selectedSeats).map(
+                seat => seat.textContent.trim()
+            );
+
+            const seatCount = selectedSeats.length;
+
+            const totalPrice = seatCount * ticketPrice;
+
+            document.getElementById('selected-seats').textContent =
+                seatCount > 0 ? seatNumbers.join(', ') : 'None';
+
+            document.getElementById('seat-count').textContent = seatCount;
+
+            document.getElementById('total-price').textContent =
+                totalPrice.toFixed(2);
+        }
+
+        seats.forEach(seat => {
+
+            seat.addEventListener('click', function() {
+
+                this.classList.toggle('selected');
+
+                updateBookingSummary();
+
+            });
+
+        });
+
+        document.getElementById('seat-form').addEventListener('submit', function(event) {
+
+            const selectedSeats = document.querySelectorAll('.seat.selected');
+
+            if (selectedSeats.length === 0) {
+
+                event.preventDefault();
+
+                alert('Please select at least one seat!');
+
+                return;
+            }
+
+            const seatNumbers = Array.from(selectedSeats).map(
+                seat => seat.textContent.trim()
+            );
+
+            document.getElementById('selected-seats-input').value =
+                seatNumbers.join(',');
+
+        });
+
+    </script>
+
+</body>
+</html>

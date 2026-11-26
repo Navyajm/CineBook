@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CineBook - Select Theatre</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="theatre-container">
+
+        <h1>Choose Your Theatre</h1>
+        <p>Select a theatre to continue booking</p>
+
+        <div class="theatre-list">
+
+            {% for theatre in theatres %}
+
+            <div class="theatre-card">
+
+                <h2>{{ theatre.theatre_name }}</h2>
+
+                <p>{{ theatre.location }}</p>
+
+                <a href="{{ url_for('theatre_shows', theatre_id=theatre.theatre_id, movie_id=movie_id, show_date=show_date) }}">
+                    <button type="button">Select Theatre</button>
+                </a>
+
+            </div>
+
+            {% else %}
+
+            <p>No theatres have shows for this movie on the selected date.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

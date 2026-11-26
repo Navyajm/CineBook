@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CineBook - Available Shows</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="theatre-container">
+
+        <h1>{{ theatre.theatre_name }}</h1>
+        <p>{{ theatre.location }}</p>
+
+        <h2>Available Showtimes</h2>
+
+        <div class="theatre-list">
+
+            {% for show in shows %}
+
+            <div class="theatre-card">
+
+                <h2>{{ show.movie_name }}</h2>
+
+                <p>{{ show.genre }}</p>
+
+                <p>Date: {{ show.show_date }}</p>
+
+                <p>Time: {{ show.show_time }}</p>
+
+                <p>Ticket Price: ₹{{ show.ticket_price }}</p>
+
+                <a href="{{ url_for('seat_selection', show_id=show.show_id) }}">
+                    <button type="button">Select Show</button>
+                </a>
+
+            </div>
+
+            {% else %}
+
+            <p>No showtimes are available for your selected movie and date at this theatre.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

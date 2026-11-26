@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CineBook - Book Your Movie Tickets</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<!-- ==========================
+     NAVBAR
+========================== -->
+
+<header class="home-navbar">
+
+    <div class="home-logo">
+        CINE<span>BOOK</span>
+    </div>
+
+    <nav>
+    <a href="{{ url_for('login') }}">Home</a>
+    <a href="#movies">Movies</a>
+    <a href="{{ url_for('my_bookings') }}">My Bookings</a>
+    <a href="{{ url_for('admin_login') }}">Admin Dashboard</a>
+    <a href="#about">About Us</a>
+</nav>
+
+    <a href="#movies" class="nav-book-btn">
+        Book Tickets
+    </a>
+
+</header>
+
+
+<!-- ==========================
+     HERO SECTION
+========================== -->
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <p class="hero-tagline">
+            YOUR CINEMA EXPERIENCE STARTS HERE
+        </p>
+
+        <h1>
+            Every Movie.<br>
+            Every Moment.<br>
+            <span>One Destination.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover the latest movies, explore theatres
+            and book your favourite seats with CineBook.
+        </p>
+
+        <a href="#movies" class="hero-button">
+            Explore Movies →
+        </a>
+
+    </div>
+
+
+    <!-- MOVIE POSTER COLLAGE -->
+
+    <div class="hero-movie-collage">
+
+        <div class="collage-poster poster-left">
+            <img
+                src="{{ url_for('static', filename='images/inception.jpg') }}"
+                alt="Inception"
+            >
+        </div>
+
+        <div class="collage-poster poster-center">
+            <img
+                src="{{ url_for('static', filename='images/interstellar.jpg') }}"
+                alt="Interstellar"
+            >
+        </div>
+
+        <div class="collage-poster poster-right">
+            <img
+                src="{{ url_for('static', filename='images/avatar.jpg') }}"
+                alt="Avatar"
+            >
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================
+     NOW SHOWING SECTION
+========================== -->
+
+<section class="home-movies-section" id="movies">
+
+    <div class="section-heading">
+
+        <div>
+
+            <p class="section-subtitle">
+                FIND YOUR NEXT FAVOURITE
+            </p>
+
+            <h2>Now Showing</h2>
+
+        </div>
+
+        <span class="movie-count">
+            {{ movies|length }} Movies Available
+        </span>
+
+    </div>
+
+
+    <!-- DYNAMIC MOVIE CARDS -->
+
+    <div class="movie-container">
+
+        {% for movie in movies %}
+
+        <div class="movie-card">
+
+            <!-- MOVIE POSTER -->
+
+            <div class="movie-poster">
+
+                {% if movie.poster_image %}
+    <img
+        src="{{ url_for('static', filename='images/' ~ movie.poster_image) }}"
+        alt="{{ movie.movie_name }}"
+    >
+{% else %}
+    <img
+        src="{{ url_for('static', filename=poster_images.get(movie.movie_name, 'images/default.jpg')) }}"
+        alt="{{ movie.movie_name }}"
+    >
+{% endif %}
+
+                <!-- GENRE LABEL -->
+
+                <span class="movie-genre">
+                    {{ movie.genre or 'Movie' }}
+                </span>
+
+            </div>
+
+
+            <!-- MOVIE DETAILS -->
+
+            <div class="movie-card-content">
+
+                <h3>{{ movie.movie_name }}</h3>
+
+                <a
+                    href="{{ url_for('booking', movie_id=movie.movie_id) }}"
+                    class="movie-book-button"
+                >
+                    Book Tickets →
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p class="no-movies">
+            No movies are currently available.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ==========================
+     WHY CINEBOOK SECTION
+========================== -->
+
+<section class="home-about-section" id="about">
+
+    <p class="section-subtitle">
+        WHY CINEBOOK?
+    </p>
+
+    <h2>Your Movie Night, Made Easy.</h2>
+
+
+    <div class="home-features">
+
+        <!-- FEATURE 1 -->
+
+        <div class="feature-card">
+
+            <h3>🎬 Easy Booking</h3>
+
+            <p>
+                Discover movies and book your tickets
+                in just a few steps.
+            </p>
+
+        </div>
+
+
+        <!-- FEATURE 2 -->
+
+        <div class="feature-card">
+
+            <h3>💺 Choose Your Seats</h3>
+
+            <p>
+                Select your preferred seats with
+                our interactive seat layout.
+            </p>
+
+        </div>
+
+
+        <!-- FEATURE 3 -->
+
+        <div class="feature-card">
+
+            <h3>🎟️ Instant Confirmation</h3>
+
+            <p>
+                Get your booking details as soon
+                as your booking is confirmed.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================
+     FOOTER
+========================== -->
+
+<footer class="home-footer">
+
+    <h2>CINE<span>BOOK</span></h2>
+
+    <p>
+        Your movie. Your moment. Your seat.
+    </p>
+
+    <p class="footer-copy">
+        © 2026 CineBook. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+</html>

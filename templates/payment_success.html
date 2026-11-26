@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>CineBook - Booking Confirmed</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+
+<div class="confirmation-container">
+
+    <div class="confirmation-heading">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Booking Confirmed!</h1>
+
+        <p>Your movie experience is just around the corner.</p>
+
+    </div>
+
+
+    <!-- MOVIE TICKET -->
+
+    <div class="movie-ticket">
+
+        <div class="ticket-header">
+
+            <h2>CINE<span>BOOK</span></h2>
+
+            <p>YOUR MOVIE. YOUR MOMENT. YOUR SEAT.</p>
+
+            <span class="booking-id">
+                BOOKING #{{ booking_id }}
+            </span>
+
+        </div>
+
+
+        <div class="ticket-divider"></div>
+
+
+        <!-- CUSTOMER DETAILS -->
+
+        <div class="ticket-body">
+
+            <h3>Customer Details</h3>
+
+            <div class="ticket-detail">
+                <span>Customer Name</span>
+                <strong>{{ customer_name }}</strong>
+            </div>
+
+            <div class="ticket-detail">
+                <span>Email Address</span>
+                <strong>{{ customer_email }}</strong>
+            </div>
+
+
+            <div class="ticket-divider"></div>
+
+
+            <!-- MOVIE DETAILS -->
+
+            <h3>Movie Details</h3>
+
+            <div class="ticket-detail">
+                <span>Movie</span>
+                <strong>{{ show.movie_name }}</strong>
+            </div>
+
+            <div class="ticket-detail">
+                <span>Theatre</span>
+                <strong>{{ show.theatre_name }}</strong>
+            </div>
+
+            <div class="ticket-detail">
+                <span>Location</span>
+                <strong>{{ show.location }}</strong>
+            </div>
+
+            <div class="ticket-detail">
+                <span>Date</span>
+                <strong>{{ show.show_date.strftime('%d %b %Y') }}</strong>
+            </div>
+
+
+            <!-- SHOW TIME -->
+
+            {% set hour24 = (show.show_time.total_seconds() // 3600) | int %}
+            {% set minutes = ((show.show_time.total_seconds() % 3600) // 60) | int %}
+            {% set hour12 = hour24 % 12 %}
+
+            {% if hour12 == 0 %}
+                {% set hour12 = 12 %}
+            {% endif %}
+
+            <div class="ticket-detail">
+                <span>Show Time</span>
+
+                <strong>
+                    {{ "%02d:%02d %s"|format(hour12, minutes, 'AM' if hour24 < 12 else 'PM') }}
+                </strong>
+            </div>
+
+
+            <div class="ticket-divider"></div>
+
+
+            <!-- SEAT DETAILS -->
+
+            <h3>Seat Details</h3>
+
+            <div class="ticket-detail">
+                <span>Selected Seats</span>
+
+                <strong>
+                    {{ selected_seats | join(', ') }}
+                </strong>
+            </div>
+
+            <div class="ticket-detail">
+                <span>Number of Tickets</span>
+                <strong>{{ selected_seats | length }}</strong>
+            </div>
+
+
+            <div class="ticket-divider"></div>
+
+
+            <!-- PAYMENT DETAILS -->
+
+            <h3>Payment Details</h3>
+
+            <div class="ticket-detail">
+                <span>Payment Method</span>
+                <strong>{{ payment_method }}</strong>
+            </div>
+
+            <div class="ticket-detail">
+                <span>Total Amount</span>
+                <strong class="ticket-price">
+                    ₹{{ "%.2f"|format(total_amount) }}
+                </strong>
+            </div>
+
+            <div class="payment-status">
+                <span>Payment Status</span>
+                <strong>✓ Demo Successful</strong>
+            </div>
+
+        </div>
+
+
+        <!-- TICKET FOOTER -->
+
+        <div class="ticket-divider"></div>
+
+        <div class="ticket-footer">
+
+            <p>Thank you for choosing CineBook!</p>
+
+            <p>Please keep your Booking ID for future reference.</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- HOME BUTTON -->
+
+    <a href="{{ url_for('login') }}" class="home-button">
+        Back to Home
+    </a>
+
+    <p class="demo-note">
+        Note: This is a demonstration booking confirmation.
+        No real payment has been processed.
+    </p>
+
+</div>
+
+</body>
+</html>
